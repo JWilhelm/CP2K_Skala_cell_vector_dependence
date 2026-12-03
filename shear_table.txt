@@ -1,0 +1,5 @@
+Symmetric shear x' = x + eps y, y' = y + eps x of the z0 Skala cells (eps = +-0.002; inputs shear_skala_*/xy+-0.0020/run.inp), the current CP2K master (commit 81f8ca8356).
+sigma_xy from energies = -(E(+eps) - E(-eps)) / (2 eps) / (2 V), 1 Ha/A^3 = 4.3597e7 bar.
+crystal  E(+eps) [Ha]          E(-eps) [Ha]          E(0) [Ha]             V [A^3]    sigma_xy from energies  printed sigma_xy at eps 0
+Si       -579.02700301949790   -579.02700522264001   -579.02701292302208   39.8269    -301.5 bar              -301.8 bar
+C         -76.22345532177870    -76.22346031845183    -76.22347120592471   11.2131   -2428.4 bar             -2431.1 bar

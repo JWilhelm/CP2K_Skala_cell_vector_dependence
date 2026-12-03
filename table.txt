@@ -1,0 +1,8 @@
+skala Si z0   E-E(z0)    0.0000 meV/atom  sxx   22884.5 syy   22884.5 szz   22884.5 sxy   -301.8 sxz   -301.8 syz   -301.8 bar  p   22884.5  wall  190.8 s
+skala Si z15  E-E(z0)    4.7386 meV/atom  sxx   21320.8 syy   21193.9 szz   22754.1 sxy    168.8 sxz     89.9 syz    -89.3 bar  p   21756.2  wall  202.1 s
+skala C  z0   E-E(z0)    0.0000 meV/atom  sxx   33537.0 syy   33537.0 szz   33537.0 sxy  -2431.1 sxz  -2431.1 syz  -2431.1 bar  p   33537.0  wall  169.1 s
+skala C  z15  E-E(z0)    9.8152 meV/atom  sxx   36059.0 syy   34826.9 szz   29119.0 sxy   1161.0 sxz    470.3 syz   -843.4 bar  p   33335.0  wall  218.2 s
+pbe   Si z0   E-E(z0)    0.0000 meV/atom  sxx   24832.8 syy   24832.8 szz   24832.8 sxy      0.0 sxz      0.0 syz      0.0 bar  p   24832.8  wall   14.0 s
+pbe   Si z15  E-E(z0)   -0.0000 meV/atom  sxx   24832.8 syy   24832.8 szz   24832.8 sxy      0.0 sxz      0.0 syz      0.0 bar  p   24832.8  wall   13.9 s
+pbe   C  z0   E-E(z0)    0.0000 meV/atom  sxx   70699.6 syy   70699.6 szz   70699.6 sxy     -0.0 sxz     -0.0 syz     -0.0 bar  p   70699.6  wall   12.4 s
+pbe   C  z15  E-E(z0)    0.0000 meV/atom  sxx   70699.6 syy   70699.6 szz   70699.6 sxy     -0.0 sxz     -0.0 syz     -0.0 bar  p   70699.6  wall   12.4 s

@@ -1,0 +1,9 @@
+Skala with the source part of CP2K pull request #6713 (merge commit 92a429b0ce, src/qs_vxc_atom.F and src/qs_vxc_atom_utils.F) reverted on top of
+commit 81f8ca8356 (test build only, not published). Same inputs as cell_skala_* and skala_*/z0, 365 k-points. dE = E - E(original) per atom.
+Stress in bar (sxx syy szz sxy sxz syz).
+crystal cell vectors        E [Ha]                dE [meV/atom]   stress
+Si      (a1, a2, a3)        -579.02694881285606   0.000           22312.6  22312.6  22312.6   -302.1   -302.1   -302.1
+Si      (a1 + a2, a2, a3)   -579.02679137759412  +2.142           22812.3  22759.7  22528.4   -578.6   -111.4   -149.9
+C       (a1, a2, a3)         -76.22353256523452   0.000           33267.8  33267.8  33267.8  -2430.3  -2430.3  -2430.3
+C       (a1 + a2, a2, a3)    -76.22315044874173  +5.199           36391.2  36488.5  34342.9  -4095.7  -1276.6  -1288.9
+For comparison, with #6713 (commit 81f8ca8356): dE Si +2.138, C +5.201 meV/atom (cell_table.txt).

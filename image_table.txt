@@ -1,0 +1,10 @@
+Same crystal, different input; the current CP2K master (commit 81f8ca8356), Skala, unrotated. Stress in bar.
+input                                   E [Ha]                  sxx      syy      szz      sxy      sxz      syz
+Si primitive, atom 2 at r2 (skala_Si/z0)   -579.02701292302208    22884.5  22884.5  22884.5   -301.8   -301.8   -301.8
+Si primitive, atom 2 at r2 - a1           -579.02701292302220    22884.5  22884.5  22884.5   -301.8   -301.8   -301.8
+Si primitive, atom 2 at r2 + 2 a1         -579.02701292302186    22884.5  22884.5  22884.5   -301.8   -301.8   -301.8
+C primitive, atom 2 at r2 (skala_C/z0)     -76.22347120592471    33537.0  33537.0  33537.0  -2431.1  -2431.1  -2431.1
+C primitive, atom 2 at r2 - a1             -76.22347120592471    33537.0  33537.0  33537.0  -2431.1  -2431.1  -2431.1
+C primitive, atom 2 at r2 + 2 a1           -76.22347120592471    33537.0  33537.0  33537.0  -2431.1  -2431.1  -2431.1
+Si conventional cubic cell, 8 atoms, MP 5x5x5   -2316.10915231532408 (= -289.513644039 per atom; primitive -289.513506462 per atom, different k mesh)
+                                                                  22359.5  22359.5  22359.5   -0.0000  -0.0000  -0.0000

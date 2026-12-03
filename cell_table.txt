@@ -1,0 +1,14 @@
+Same crystal, same 365 k-points (MP 9x9x9), unrotated, the current CP2K master (commit 81f8ca8356). Cell vectors: original (a1, a2, a3),
+(a1 + a2, a2, a3) and (a1, a2 + a3, a3); atoms unchanged. dE = E - E(original) per atom. Stress in bar (sxx syy szz sxy sxz syz).
+Skala Si  original  E -579.02701292302208 Ha  dE +0.000000 meV/atom   22884.5  22884.5  22884.5   -301.8   -301.8   -301.8
+Skala Si  a1+a2     E -579.02685575659450 Ha  dE +2.138358 meV/atom   23383.1  23330.5  23100.2   -576.2   -111.3   -150.0
+Skala Si  a2+a3     E -579.02685575659427 Ha  dE +2.138358 meV/atom   23100.2  23384.2  23329.4   -110.4   -151.0   -576.2
+Skala C   original  E -76.22347120592471 Ha  dE +0.000000 meV/atom   33537.0  33537.0  33537.0  -2431.1  -2431.1  -2431.1
+Skala C   a1+a2     E -76.22308893086651 Ha  dE +5.201117 meV/atom   36666.8  36764.2  34605.0  -4104.5  -1277.7  -1289.6
+Skala C   a2+a3     E -76.22308893086652 Ha  dE +5.201117 meV/atom   34605.0  36666.8  36764.3  -1277.6  -1289.6  -4104.5
+PBE Si    original  E -578.79826593124767 Ha  dE +0.000000 meV/atom   24832.8  24832.8  24832.8      0.0      0.0      0.0
+PBE Si    a1+a2     E -578.79826592909626 Ha  dE +0.000029 meV/atom   24832.8  24832.8  24832.8      0.0      0.0      0.0
+PBE Si    a2+a3     E -578.79826592909706 Ha  dE +0.000029 meV/atom   24832.8  24832.8  24832.8      0.0      0.0      0.0
+PBE C     original  E -76.16200295777030 Ha  dE +0.000000 meV/atom   70699.6  70699.6  70699.6      0.0      0.0      0.0
+PBE C     a1+a2     E -76.16200295730448 Ha  dE +0.000006 meV/atom   70699.6  70699.6  70699.6      0.0      0.0      0.0
+PBE C     a2+a3     E -76.16200295730452 Ha  dE +0.000006 meV/atom   70699.6  70699.6  70699.6      0.0      0.0      0.0
