@@ -1,0 +1,10 @@
+CELL%CANONICALIZE TRUE, Si, same crystal, same 365 k-points (MP 9x9x9), the current CP2K master (commit 81f8ca8356). Inputs as
+skala_Si/z0, pbe_Si/z0 (original) and cell_skala_Si/a1+a2, cell_pbe_Si/a1+a2, each with CANONICALIZE T added in &CELL.
+CANONICALIZE rotates the whole crystal so that the first cell vector lies along x: |a| = 3.833 A for the original cell and 6.639 A for
+(a1 + a2, a2, a3), so the two crystals are rotated differently. dE = E - E(original, canonical) per atom. Stress in bar as printed
+(canonical frame; sxx syy szz sxy sxz syz), p = trace/3.
+Skala Si  original  E -579.02669562716301 Ha  dE +0.000000 meV/atom   22899.2  22474.8  21785.0     27.1     25.3   -476.6  p  22386.3   a = (3.833, 0.000, 0.000) A
+Skala Si  a1+a2     E -579.02671572028737 Ha  dE -0.273381 meV/atom   22630.7  22636.9  21805.9      7.7    280.4      2.0  p  22357.8   a = (6.639, 0.000, 0.000) A
+PBE   Si  original  E -578.79826593124812 Ha  dE +0.000000 meV/atom   24832.8  24832.8  24832.8      0.0      0.0      0.0  p  24832.8   a = (3.833, 0.000, 0.000) A
+PBE   Si  a1+a2     E -578.79826592909581 Ha  dE +0.000029 meV/atom   24832.8  24832.8  24832.8     -0.0     -0.0      0.0  p  24832.8   a = (6.639, 0.000, 0.000) A
+Same original Si cell rotated into the canonical orientation (canonicalize_true/skala_Si/original - skala_Si/z0): Skala dE +4.317030 meV/atom.

@@ -77,6 +77,7 @@ effect is unchanged (+2.142 meV/atom for Si, +5.199 meV/atom for C), so #6713 is
 | `image_skala_Si`, `image_skala_C` | `image_m1`, `image_p2`: atom 2 written as another periodic image (r2 − a1, r2 + 2 a1); nothing changes. `conventional` (Si only): 8-atom cubic cell, Monkhorst-Pack 5×5×5; the off-diagonal stress is zero. | `image_table.txt` |
 | `cell_skala_Si`, `cell_skala_C`, `cell_pbe_Si`, `cell_pbe_C` | The main test. `a1+a2`: cell vectors (a1 + a2, a2, a3); `a2+a3`: (a1, a2 + a3, a3). The original cell is `skala_*/z0` and `pbe_*/z0`. | `cell_table.txt` |
 | `without_pr6713` | Skala, original and `a1+a2` cell vectors for Si and C with the test build described above. | `without_pr6713_table.txt` |
+| `canonicalize_true` | Si, Skala and PBE, original and `a1+a2` cell vectors, each with `CANONICALIZE T` in `&CELL`. | `canonicalize_true_table.txt` |
 
 ## Other observations
 
@@ -90,3 +91,8 @@ effect is unchanged (+2.142 meV/atom for Si, +5.199 meV/atom for C), so #6713 is
 - Writing atom 2 as another periodic image changes neither energy nor stress.
 - In the 8-atom conventional cubic Si cell, whose cell vectors have the cubic symmetry, the off-diagonal
   Skala stress is below 1e-5 bar.
+- With `CELL%CANONICALIZE TRUE` the dependence on the cell vectors remains. CP2K then rotates the whole crystal so that the
+  first cell vector lies along x (|a| = 3.833 Å for the original cell, 6.639 Å for (a1 + a2, a2, a3)), so the two crystals
+  are rotated differently. Skala: ΔE = −0.273 meV/atom, pressure 22386.3 bar against 22357.8 bar. PBE: ΔE = +3e-5 meV/atom,
+  stress unchanged. Rotating the original cell into the canonical orientation alone changes the Skala energy by
+  +4.317 meV/atom. Data: `canonicalize_true_table.txt`.
