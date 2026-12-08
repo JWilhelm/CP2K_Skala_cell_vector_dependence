@@ -99,13 +99,31 @@ effect is unchanged (+2.142 meV/atom for Si, +5.199 meV/atom for C), so #6713 is
 
 ## Check of pull request #6829 (8 December 2026)
 
-Folder `pr6829/`: 56 runs with two builds from one source tree, the CP2K master commit de3565890a on which
-pull request cp2k/cp2k#6829 sits (folders `base`) and the head of the pull request, commit 10a4eccfd5
-(folders `pr`). libtorch 2.7.1 (CPU), GCC 14.3, otherwise as above. All runs ended normally with a converged
+Folder `pr6829/`: 56 runs with two builds from one source tree: the CP2K master of 8 December 2026 without
+the pull request (commit de3565890a, the parent commit of pull request cp2k/cp2k#6829; folders `base`) and
+the pull request itself (commit 10a4eccfd5; folders `pr`). libtorch 2.7.1 (CPU), GCC 14.3, otherwise as above. All runs ended normally with a converged
 SCF. Every number below is in `pr6829/eval_pr6829.txt`, written by `pr6829/eval_pr6829.py`.
 
-Ten cubic crystals (Si, C, SiC, BN, BP, AlP, NaCl, LiF, MgO, NaF; pc-2 basis sets from
-`pr6829/BASIS_PC_TRIMMED`, experimental lattice constants), settings as above.
+### Test set of ten crystals
+
+The cells I usually test on: two-atom primitive fcc cells at the experimental lattice constant a, first atom
+at the origin, second atom at the position given below, pc-2 basis sets from `pr6829/BASIS_PC_TRIMMED`,
+settings as above. One input per crystal: `pr6829/cell/pr/<crystal>/a1,a2,a3/run.inp`.
+
+| Crystal | Structure | a (Å) | Second atom |
+|---|---|---:|---|
+| Si | diamond | 5.421 | (a/4, a/4, a/4) |
+| C | diamond | 3.553 | (a/4, a/4, a/4) |
+| SiC | zincblende | 4.346 | (a/4, a/4, a/4) |
+| BN | zincblende | 3.601 | (a/4, a/4, a/4) |
+| BP | zincblende | 4.523 | (a/4, a/4, a/4) |
+| AlP | zincblende | 5.451 | (a/4, a/4, a/4) |
+| NaCl | rocksalt | 5.569 | (a/2, a/2, a/2) |
+| LiF | rocksalt | 3.972 | (a/2, a/2, a/2) |
+| MgO | rocksalt | 4.189 | (a/2, a/2, a/2) |
+| NaF | rocksalt | 4.582 | (a/2, a/2, a/2) |
+
+### Results
 
 **The dependence on the cell vectors is gone** (`pr6829/cell/`): (a1 + a2, a2, a3) against (a1, a2, a3)
 with the pull request changes the energy by at most 0.086 meV/atom (BP; seven of ten crystals below
