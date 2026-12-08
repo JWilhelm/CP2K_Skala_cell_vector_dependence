@@ -96,3 +96,43 @@ effect is unchanged (+2.142 meV/atom for Si, +5.199 meV/atom for C), so #6713 is
   are rotated differently. Skala: ΔE = −0.273 meV/atom, pressure 22386.3 bar against 22357.8 bar. PBE: ΔE = +3e-5 meV/atom,
   stress unchanged. Rotating the original cell into the canonical orientation alone changes the Skala energy by
   +4.317 meV/atom. Data: `canonicalize_true_table.txt`.
+
+## Check of pull request #6829 (8 December 2026)
+
+Folder `pr6829/`: 56 runs with two builds from one source tree, the CP2K master commit de3565890a on which
+pull request cp2k/cp2k#6829 sits (folders `base`) and the head of the pull request, commit 10a4eccfd5
+(folders `pr`). libtorch 2.7.1 (CPU), GCC 14.3, otherwise as above. All runs ended normally with a converged
+SCF. Every number below is in `pr6829/eval_pr6829.txt`, written by `pr6829/eval_pr6829.py`.
+
+Ten cubic crystals (Si, C, SiC, BN, BP, AlP, NaCl, LiF, MgO, NaF; pc-2 basis sets from
+`pr6829/BASIS_PC_TRIMMED`, experimental lattice constants), settings as above.
+
+**The dependence on the cell vectors is gone** (`pr6829/cell/`): (a1 + a2, a2, a3) against (a1, a2, a3)
+with the pull request changes the energy by at most 0.086 meV/atom (BP; seven of ten crystals below
+0.008 meV/atom) and a stress component by at most 156 bar (MgO). With `CUTOFF` 1200 Ry instead of 600 Ry
+(`pr6829/cut1200/`) the rest is 0.002 meV/atom and 17 bar for MgO, 0.001 meV/atom and 2.6 bar for BP.
+σxy from the energies of two sheared cells agrees with the printed value (`pr6829/shear/`: Si 19.8 against
+19.7 bar, C −5.1 against −5.5 bar). A rotation of the crystal by 15° about z still changes the energy by
+0.31 meV/atom (Si) and 4.40 meV/atom (C) (`pr6829/rot/`).
+
+**NaCl is wrong with the pull request** (`pr6829/escan/`, `pr6829/pcheck/`, figure
+`pr6829/nacl_e_of_a_pr6829.png`). Primitive cell with (a1, a2, a3), lattice constant a = 5.569 Å scaled by
+1 + s. E − E(s = 0) in meV/atom, printed pressure (trace of the analytic stress / 3) in bar:
+
+| s (%) | E, commit de3565890a | pressure, commit de3565890a | E, pull request | pressure, pull request |
+|---:|---:|---:|---:|---:|
+| −0.20 | 0.887 | 11904 | 34.789 | 666956 |
+| −0.15 | 0.652 | 11454 | 19.990 | 814554 |
+| −0.10 | 0.426 | 11004 | 1.854 | 962787 |
+| −0.05 | 0.208 | 10682 | −17.748 | 7285886 |
+| 0.00 | 0.000 | 10072 | 0.000 | −862883 |
+| 0.05 | −0.199 | 9628 | 16.484 | −742151 |
+| 0.10 | −0.390 | 9182 | 30.092 | −613534 |
+| 0.15 | −0.571 | 8735 | 41.440 | −509690 |
+| 0.20 | −0.744 | 8291 | 50.773 | −415569 |
+
+Without the pull request the energy is smooth and the printed pressure equals −dE/dV within 230 bar. With
+the pull request the energy has a kink between s = −0.05 % and 0, and −dE/dV from s = ±0.1 % is
+−349258 bar against the printed −862883 bar. A finer atomic grid (radial 240, Lebedev 590 instead of
+160 / 302) changes the NaCl energy with the pull request by 98.8 meV/atom. The same checks for diamond
+pass (−dE/dV 35929 bar, printed 35972 bar). The cause is not known.
